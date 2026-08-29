@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Settings</h1>
+  <div class="page-sub">Runtime configuration, profiles, pricing model</div></div>
+</div>
+<div class="grid cols-2">
+  <div class="card">
+    <h3 class="card-title">AWS profiles</h3>
+    <div id="s-profiles"></div>
+    <div class="info-box small" style="margin-top:10px">Credentials always come from the boto3 provider chain (profiles, env vars, IAM roles, SSO). S3X never stores or displays secret keys or session tokens.</div>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Runtime configuration</h3>
+    <div id="s-config"></div>
+    <div class="small muted" style="margin-top:8px">Edit via <span class="mono">config/config.json</span> or <span class="mono">S3X_*</span> environment variables, then restart.</div>
+  </div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3 class="card-title">Pricing model (estimates)
+    <span class="spacer"></span><button class="btn sm primary" id="s-save-pricing">Save pricing</button></h3>
+  <div class="small muted" style="margin-bottom:8px">Used by every cost estimate in S3X. Adjust to your region/contract rates. Marked "estimate" throughout the UI.</div>
+  <textarea class="input" id="s-pricing" rows="18" style="width:100%"></textarea>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/settings.js') }}"></script>{% endblock %}

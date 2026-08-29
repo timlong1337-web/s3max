@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Policy Analyzer</h1>
+  <div class="page-sub">Parse, visualize and interrogate IAM-style policies</div></div>
+  <div class="page-actions">
+    <select class="input" id="pa-bucket" style="min-width:220px"><option value="">Load bucket policy…</option></select>
+  </div>
+</div>
+
+<div class="grid cols-2">
+  <div class="card">
+    <h3 class="card-title">Policy document</h3>
+    <textarea class="input" id="pa-input" rows="18" style="width:100%" placeholder='{"Version":"2012-10-17","Statement":[...]}'></textarea>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn primary" id="pa-analyze">Analyze</button>
+      <button class="btn" id="pa-clear">Clear</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Why can this principal access this resource?</h3>
+    <div class="field"><label>Principal ARN</label><input class="input" id="ex-principal" placeholder="arn:aws:iam::123456789012:role/app"></div>
+    <div class="field"><label>Action</label><input class="input" id="ex-action" value="s3:GetObject"></div>
+    <div class="field"><label>Resource ARN</label><input class="input" id="ex-resource" placeholder="arn:aws:s3:::my-bucket/key"></div>
+    <button class="btn primary" id="ex-run">Explain access</button>
+    <div id="ex-result" style="margin-top:12px"></div>
+  </div>
+</div>
+<div id="pa-result" style="margin-top:14px"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/policies.js') }}"></script>{% endblock %}

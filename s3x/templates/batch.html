@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Batch Operations</h1>
+  <div class="page-sub">S3 Batch Operations — select → filter → preview → confirm → monitor</div></div>
+  <div class="page-actions">
+    <button class="btn primary" id="btn-new-batch">＋ Create batch job</button>
+  </div>
+</div>
+<div class="flow" style="margin-bottom:18px">
+  <div class="flow-node">Select Objects</div><span class="flow-arrow">→</span>
+  <div class="flow-node">Filter</div><span class="flow-arrow">→</span>
+  <div class="flow-node">Preview</div><span class="flow-arrow">→</span>
+  <div class="flow-node">Operation</div><span class="flow-arrow">→</span>
+  <div class="flow-node">Confirm</div><span class="flow-arrow">→</span>
+  <div class="flow-node">Create Job</div><span class="flow-arrow">→</span>
+  <div class="flow-node">Monitor</div>
+</div>
+<div class="card"><h3 class="card-title">AWS Batch Operations jobs
+  <span class="spacer"></span><button class="btn sm" id="btn-reload">⟳</button></h3>
+  <div id="batch-jobs"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/batch.js') }}"></script>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Performance Lab</h1>
+  <div class="page-sub">Benchmark S3 latency, throughput and request rates</div></div>
+</div>
+<div class="grid cols-2">
+  <div class="card">
+    <h3 class="card-title">Run benchmark</h3>
+    <div class="form-row">
+      <div class="field"><label>Bucket</label><select class="input" id="b-bucket"></select></div>
+      <div class="field"><label>Operation</label><select class="input" id="b-op">
+        <option value="put">PUT</option><option value="get">GET</option><option value="roundtrip">PUT + GET</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Object size</label><select class="input" id="b-size">
+        <option value="16384">16 KB</option><option value="262144">256 KB</option>
+        <option value="1048576" selected>1 MB</option><option value="8388608">8 MB</option>
+        <option value="67108864">64 MB</option></select></div>
+      <div class="field"><label>Object count</label><input class="input" id="b-count" type="number" value="20" max="500"></div>
+      <div class="field"><label>Concurrency</label><input class="input" id="b-conc" type="number" value="4" max="64"></div>
+    </div>
+    <div class="warn-box small">Benchmarks upload synthetic objects under <span class="mono">.s3x-benchmark/</span> and always clean up afterwards. Requests incur normal S3 charges.</div>
+    <button class="btn primary" id="b-run">▶ Run benchmark</button>
+    <div id="b-live" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h3 class="card-title">Latest result</h3><div id="b-latest"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Benchmark history</h3><div id="b-history"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/performance.js') }}"></script>{% endblock %}

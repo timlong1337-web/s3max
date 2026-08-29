@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · S3X</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234f8cff'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>S3</text></svg>">
+</head>
+<body data-active="{{ active }}">
+<div class="shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">S3</div>
+      <div class="brand-name">S3X <span class="brand-sub">Storage Ops</span></div>
+    </div>
+    <nav class="nav">
+      {% for group, items in nav %}
+      <div class="nav-group">
+        <div class="nav-group-label">{{ group }}</div>
+        {% for label, href, icon in items %}
+        <a class="nav-item {% if active == href %}active{% endif %}" href="{{ href }}">
+          <span class="nav-icon" data-icon="{{ icon }}"></span>{{ label }}
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-footer">
+      <div class="conn-dot" id="conn-indicator"><span class="dot"></span><span id="conn-text">Connecting…</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebar-toggle" title="Toggle sidebar">☰</button>
+      <div class="topbar-context">
+        <div class="ctx-select" id="profile-select" title="AWS profile">
+          <span class="ctx-label">Profile</span>
+          <span class="ctx-value" id="ctx-profile">—</span>
+          <span class="caret">▾</span>
+        </div>
+        <div class="ctx-chip" title="AWS account"><span class="ctx-label">Account</span>
+          <span class="ctx-value mono" id="ctx-account">—</span></div>
+        <div class="ctx-select" id="region-select" title="Region">
+          <span class="ctx-label">Region</span>
+          <span class="ctx-value mono" id="ctx-region">—</span>
+          <span class="caret">▾</span>
+        </div>
+      </div>
+      <div class="global-search">
+        <input id="global-search-input" type="search" placeholder="Search buckets, objects, findings…  (Ctrl+K)" autocomplete="off">
+        <div class="search-results hidden" id="global-search-results"></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="notif-btn" title="Notifications">🔔<span class="notif-badge hidden" id="notif-badge">0</span></button>
+        <button class="icon-btn" id="refresh-btn" title="Refresh page data">⟳</button>
+        <button class="icon-btn" id="theme-toggle" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <div class="notif-panel hidden" id="notif-panel">
+      <div class="notif-head">Activity <button class="link-btn" id="notif-clear">clear</button></div>
+      <div id="notif-list" class="notif-list"><div class="empty-min">No recent activity</div></div>
+    </div>
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<!-- command palette -->
+<div class="palette-overlay hidden" id="palette">
+  <div class="palette-box">
+    <input id="palette-input" placeholder="Type a command or search…" autocomplete="off">
+    <div class="palette-list" id="palette-list"></div>
+  </div>
+</div>
+
+<!-- modal root -->
+<div class="modal-overlay hidden" id="modal-root"></div>
+<!-- drawer root -->
+<div class="drawer-overlay hidden" id="drawer-root"></div>
+<!-- toasts -->
+<div class="toasts" id="toasts"></div>
+
+<script>
+window.S3X_PAGE = {
+  active: {{ active | tojson }},
+  {% block page_vars %}{% endblock %}
+};
+</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

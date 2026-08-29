@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <div class="page-sub" id="dash-sub">Global S3 estate overview</div>
+  </div>
+  <div class="page-actions">
+    <button class="btn" id="btn-scan">🛡 Security scan</button>
+    <button class="btn primary" id="btn-discover">⟳ Refresh discovery</button>
+  </div>
+</div>
+
+<div class="grid cols-6" id="stat-row">
+  <div class="card stat"><div class="stat-label">Buckets</div><div class="stat-value" id="st-buckets"><span class="skeleton" style="display:inline-block;width:50px">&nbsp;</span></div><div class="stat-sub" id="st-regions"></div></div>
+  <div class="card stat"><div class="stat-label">Objects</div><div class="stat-value" id="st-objects">—</div><div class="stat-sub">from CloudWatch metrics</div></div>
+  <div class="card stat"><div class="stat-label">Total Storage</div><div class="stat-value" id="st-storage">—</div><div class="stat-sub" id="st-storage-sub"></div></div>
+  <div class="card stat"><div class="stat-label">Est. Monthly Cost</div><div class="stat-value sm" id="st-cost">—</div><div class="stat-sub">estimate · storage only</div></div>
+  <div class="card stat"><div class="stat-label">Active Jobs</div><div class="stat-value" id="st-jobs">—</div><div class="stat-sub" id="st-jobs-sub"></div></div>
+  <div class="card stat"><div class="stat-label">Failed Jobs</div><div class="stat-value" id="st-failed">—</div><div class="stat-sub"><a href="/jobs">job center →</a></div></div>
+</div>
+
+<div class="grid cols-3" style="margin-top:14px">
+  <div class="card">
+    <h3 class="card-title">Security Posture <span class="spacer"></span><a href="/security" class="small">details →</a></h3>
+    <div style="display:flex;gap:18px;align-items:center">
+      <div id="sec-gauge" style="width:120px;height:120px"></div>
+      <div id="sec-counts" style="flex:1"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Storage by Class <span class="spacer"></span><a href="/cost" class="small">cost →</a></h3>
+    <div class="chart-box" id="class-chart">{{ "" }}</div>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Configuration Coverage</h3>
+    <div id="coverage"></div>
+  </div>
+</div>
+
+<div class="grid cols-2" style="margin-top:14px">
+  <div class="card">
+    <h3 class="card-title">Largest Buckets <span class="spacer"></span><a href="/buckets" class="small">all buckets →</a></h3>
+    <div class="chart-box" id="bucket-chart"></div>
+  </div>
+  <div class="card">
+    <h3 class="card-title">Risk Distribution</h3>
+    <div class="chart-box" id="risk-chart"></div>
+    <div class="small muted" style="margin-top:8px" id="refreshed-note"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>{% endblock %}

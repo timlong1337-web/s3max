@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Lifecycle</h1>
+  <div class="page-sub">Transition & expiration policy analysis and simulation</div></div>
+  <div class="page-actions">
+    <select class="input" id="lc-bucket" style="min-width:220px"><option value="">Inspect bucket…</option></select>
+  </div>
+</div>
+<div class="grid cols-3">
+  <div class="card stat"><div class="stat-label">Buckets with rules</div><div class="stat-value" id="lc-with">—</div></div>
+  <div class="card stat"><div class="stat-label">Buckets without rules</div><div class="stat-value" id="lc-without" style="color:var(--orange)">—</div></div>
+  <div class="card stat"><div class="stat-label">Unmanaged storage</div><div class="stat-value sm" id="lc-bytes">—</div><div class="stat-sub">bytes in buckets without lifecycle</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Coverage by bucket</h3><div id="lc-table"></div></div>
+<div id="lc-detail" style="margin-top:14px"></div>
+<div class="card" style="margin-top:14px">
+  <h3 class="card-title">Rule simulator</h3>
+  <div class="small muted" style="margin-bottom:8px">Simulate proposed rules against a local inventory snapshot before applying anything.</div>
+  <div class="form-row">
+    <div class="field"><label>Inventory run</label><select class="input" id="sim-run"></select></div>
+  </div>
+  <div class="field"><label>Rules JSON (AWS lifecycle rule array)</label>
+    <textarea class="input" id="sim-rules" rows="9">[
+  {"ID": "tier-and-expire", "Status": "Enabled", "Filter": {"Prefix": ""},
+   "Transitions": [{"Days": 30, "StorageClass": "STANDARD_IA"}, {"Days": 90, "StorageClass": "GLACIER"}],
+   "Expiration": {"Days": 365},
+   "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 7}}
+]</textarea></div>
+  <button class="btn primary" id="sim-go">Simulate</button>
+  <div id="sim-result" style="margin-top:12px"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/lifecycle.js') }}"></script>{% endblock %}

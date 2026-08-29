@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Transfers</h1>
+  <div class="page-sub">Live transfer dashboard — multipart, parallel, resumable</div></div>
+  <div class="page-actions">
+    <button class="btn" id="btn-mpu">Multipart cleanup</button>
+    <button class="btn primary" id="btn-new">＋ New transfer</button>
+  </div>
+</div>
+<div id="t-list"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/transfers.js') }}"></script>{% endblock %}

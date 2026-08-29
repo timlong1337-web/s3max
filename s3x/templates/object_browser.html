@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }}, prefix: {{ prefix | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Object Browser</h1>
+    <div class="breadcrumbs" id="ob-crumbs" style="margin-top:6px"></div>
+  </div>
+  <div class="page-actions">
+    <select class="input" id="ob-bucket" style="min-width:220px"><option value="">Select bucket…</option></select>
+    <button class="btn" id="btn-upload">⇧ Upload</button>
+    <button class="btn danger hidden" id="btn-del-sel">Delete selected</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input class="input" id="ob-prefix-input" placeholder="Prefix filter… (Enter)" style="min-width:230px">
+  <button class="btn sm" id="btn-adv-filter">⚙ Filters</button>
+  <span id="active-filters" class="small muted"></span>
+  <span class="spacer"></span>
+  <span class="muted small" id="ob-info"></span>
+</div>
+
+<div class="table-wrap">
+  <table class="tbl">
+    <thead><tr>
+      <th class="select-col"><input type="checkbox" id="ob-sel-all"></th>
+      <th>Name</th><th>Size</th><th>Last Modified</th><th>Storage Class</th>
+      <th>Restore</th><th>ETag</th><th>Checksum</th><th></th>
+    </tr></thead>
+    <tbody id="ob-rows"></tbody>
+  </table>
+  <div class="table-footer">
+    <span id="ob-count"></span>
+    <div class="pager">
+      <button class="btn sm" id="ob-more">Load more ↓</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/object_browser.js') }}"></script>{% endblock %}

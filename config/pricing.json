@@ -1,0 +1,50 @@
+{
+  "_comment": "S3X pricing model — ESTIMATES ONLY. Values are US East (N. Virginia) list prices as a representative default. Edit per region/contract; all costs shown in the UI are computed from this file and are clearly marked as estimates.",
+  "currency": "USD",
+  "as_of": "2025-01-01",
+  "storage_gb_month": {
+    "STANDARD": 0.023,
+    "INTELLIGENT_TIERING": 0.023,
+    "STANDARD_IA": 0.0125,
+    "ONEZONE_IA": 0.01,
+    "GLACIER_IR": 0.004,
+    "GLACIER": 0.0036,
+    "DEEP_ARCHIVE": 0.00099,
+    "REDUCED_REDUNDANCY": 0.023,
+    "EXPRESS_ONEZONE": 0.16,
+    "OTHER": 0.023
+  },
+  "requests_per_1000": {
+    "PUT": 0.005,
+    "GET": 0.0004,
+    "LIST": 0.005,
+    "LIFECYCLE_TRANSITION": {
+      "STANDARD_IA": 0.01,
+      "ONEZONE_IA": 0.01,
+      "INTELLIGENT_TIERING": 0.01,
+      "GLACIER_IR": 0.02,
+      "GLACIER": 0.03,
+      "DEEP_ARCHIVE": 0.05
+    }
+  },
+  "retrieval_per_gb": {
+    "STANDARD_IA": 0.01,
+    "ONEZONE_IA": 0.01,
+    "GLACIER_IR": 0.03,
+    "GLACIER": {"Expedited": 0.03, "Standard": 0.01, "Bulk": 0.0},
+    "DEEP_ARCHIVE": {"Standard": 0.02, "Bulk": 0.0025}
+  },
+  "restore_requests_per_1000": {
+    "GLACIER": {"Expedited": 10.0, "Standard": 0.05, "Bulk": 0.025},
+    "DEEP_ARCHIVE": {"Standard": 0.10, "Bulk": 0.025}
+  },
+  "data_transfer_per_gb": {
+    "internet_out": 0.09,
+    "cross_region": 0.02,
+    "same_region": 0.0
+  },
+  "replication_per_gb": 0.02,
+  "monitoring": {
+    "intelligent_tiering_per_1000_objects": 0.0025
+  }
+}

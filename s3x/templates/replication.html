@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Replication</h1>
+  <div class="page-sub">Cross-region / same-region replication topology</div></div>
+</div>
+<div class="grid cols-2">
+  <div class="card stat"><div class="stat-label">Replicated buckets</div><div class="stat-value" id="r-count">—</div></div>
+  <div class="card stat"><div class="stat-label">Total buckets</div><div class="stat-value" id="r-total">—</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Topology</h3><div id="r-topo"></div></div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Rules</h3><div id="r-rules"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/replication.js') }}"></script>{% endblock %}

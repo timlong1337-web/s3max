@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }}, prefix: {{ prefix | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Version History</h1>
+    <div class="page-sub" id="v-sub"></div>
+  </div>
+  <div class="page-actions">
+    <select class="input" id="v-bucket" style="min-width:200px"><option value="">Select bucket…</option></select>
+    <input class="input" id="v-prefix" placeholder="Key or prefix…" style="min-width:240px">
+    <button class="btn primary" id="v-go">Load</button>
+  </div>
+</div>
+<div id="v-body"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/versions.js') }}"></script>{% endblock %}

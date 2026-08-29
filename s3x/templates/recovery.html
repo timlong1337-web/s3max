@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block page_vars %}plan: {{ plan | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Recovery Center</h1>
+  <div class="page-sub">Plan-first recovery: versions, undeletes, and archive restores</div></div>
+  <div class="page-actions">
+    <button class="btn primary" id="btn-new-plan">＋ New recovery plan</button>
+  </div>
+</div>
+<div class="grid cols-3" style="margin-bottom:14px">
+  <div class="card"><h3 class="card-title">↺ Previous versions</h3><div class="small muted">Promote an older version back to current (copy-forward, non-destructive).</div></div>
+  <div class="card"><h3 class="card-title">🗑 Deleted objects</h3><div class="small muted">Remove delete markers so previous versions become visible again.</div></div>
+  <div class="card"><h3 class="card-title">🧊 Archived objects</h3><div class="small muted">Bulk Glacier / Deep Archive restores with tier + cost estimate.</div></div>
+</div>
+<div class="card"><h3 class="card-title">Recovery plans</h3><div id="plans"></div></div>
+<div id="plan-detail" style="margin-top:14px"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/recovery.js') }}"></script>{% endblock %}

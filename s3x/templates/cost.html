@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Cost Analysis</h1>
+  <div class="page-sub">Storage cost modeling from the configurable pricing file — all values are estimates</div></div>
+  <div class="page-actions">
+    <button class="btn" id="btn-cost-report">Generate report</button>
+  </div>
+</div>
+<div class="info-box" id="cost-note">Estimates are computed from <span class="mono">config/pricing.json</span> (editable in Settings), not from AWS billing data.</div>
+<div class="grid cols-3" style="margin-top:12px">
+  <div class="card stat"><div class="stat-label">Current estimate</div><div class="stat-value" id="c-total">—</div><div class="stat-sub">per month, storage only</div></div>
+  <div class="card stat"><div class="stat-label">Projected (12 mo)</div><div class="stat-value sm" id="c-year">—</div><div class="stat-sub">flat-growth projection</div></div>
+  <div class="card stat"><div class="stat-label">Buckets modeled</div><div class="stat-value" id="c-buckets">—</div></div>
+</div>
+<div class="grid cols-2" style="margin-top:14px">
+  <div class="card"><h3 class="card-title">Cost by bucket</h3><div class="chart-box" id="c-chart"></div></div>
+  <div class="card"><h3 class="card-title">Recommendations</h3><div id="c-recs"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Per-bucket estimates</h3><div id="c-table"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/cost.js') }}"></script>{% endblock %}

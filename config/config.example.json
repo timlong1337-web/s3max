@@ -1,0 +1,20 @@
+{
+  "default_profile": null,
+  "default_region": "us-east-1",
+  "max_api_retries": 8,
+  "database_path": "data/s3x.db",
+  "job_workers": 4,
+  "transfer_workers": 8,
+  "multipart_threshold_mb": 64,
+  "multipart_part_size_mb": 64,
+  "max_bandwidth_mbps": 0,
+  "transfer_max_retries": 5,
+  "inventory_page_size": 1000,
+  "inventory_batch_insert": 500,
+  "inventory_max_objects": 5000000,
+  "page_size": 50,
+  "log_level": "INFO",
+  "log_file": "",
+  "reports_dir": "reports",
+  "pricing_path": "config/pricing.json"
+}

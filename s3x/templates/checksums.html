@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }}, key: {{ key | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Checksum Engine</h1>
+  <div class="page-sub">ETag · CRC32 · CRC32C · CRC64NVME · SHA1 · SHA256 — calculate, verify, compare</div></div>
+</div>
+<div class="grid cols-2">
+  <div class="card">
+    <h3 class="card-title">Verify object integrity</h3>
+    <div class="field"><label>Bucket</label><select class="input" id="ck-bucket"></select></div>
+    <div class="field"><label>Object keys (one per line)</label>
+      <textarea class="input" id="ck-keys" rows="6"></textarea></div>
+    <div class="field"><label>Size cap per object</label>
+      <select class="input" id="ck-cap"><option value="1073741824">1 GB</option>
+      <option value="5368709120" selected>5 GB</option><option value="53687091200">50 GB</option></select>
+      <div class="hint">S3X streams and hashes the object server-side (in the S3X process) — larger caps take longer and incur GET costs.</div></div>
+    <button class="btn primary" id="ck-run">Verify</button>
+  </div>
+  <div class="card">
+    <h3 class="card-title">How verification works</h3>
+    <div class="small" style="line-height:1.8">
+      <span class="badge green">Verified</span> — locally computed digest matches the value S3 reports.<br>
+      <span class="badge red">Mismatch</span> — digests differ: possible corruption or metadata drift.<br>
+      <span class="badge outline">Unavailable</span> — S3 has no full-object value for that algorithm (e.g. composite multipart checksums, KMS ETags).<br>
+      <span class="badge yellow">Pending</span> — verification job still running.<br><br>
+      The engine streams objects in 1&nbsp;MB chunks and computes all algorithms in one pass — nothing is loaded fully into memory.
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Verification results</h3><div id="ck-results"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/checksums.js') }}"></script>{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block page_vars %}run: {{ run | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Inventory</h1>
+  <div class="page-sub">Local object inventory & storage analytics (SQLite-backed, streaming)</div></div>
+  <div class="page-actions">
+    <button class="btn primary" id="btn-new-scan">＋ New inventory scan</button>
+  </div>
+</div>
+
+<div class="card"><h3 class="card-title">Inventory runs</h3><div id="runs-table"></div></div>
+
+<div id="run-detail" class="hidden" style="margin-top:14px">
+  <div class="tabs" id="inv-tabs">
+    <button class="tab active" data-tab="objects">Objects</button>
+    <button class="tab" data-tab="analytics">Storage Analytics</button>
+    <button class="tab" data-tab="classes">Classification</button>
+    <button class="tab" data-tab="cost">Cost Model</button>
+  </div>
+  <div class="tab-panel active" id="ipanel-objects">
+    <div class="toolbar">
+      <input class="input" id="iq" type="search" placeholder="Search keys…">
+      <select class="input" id="iclass"><option value="">Any class</option>
+        <option>STANDARD</option><option>STANDARD_IA</option><option>ONEZONE_IA</option>
+        <option>INTELLIGENT_TIERING</option><option>GLACIER_IR</option><option>GLACIER</option><option>DEEP_ARCHIVE</option></select>
+      <input class="input" id="imin" type="number" placeholder="Min bytes" style="width:110px">
+      <input class="input" id="imax" type="number" placeholder="Max bytes" style="width:110px">
+      <select class="input" id="isort"><option value="key">Sort: key</option><option value="size">Sort: size</option><option value="modified">Sort: modified</option></select>
+      <select class="input" id="iorder"><option value="asc">↑</option><option value="desc">↓</option></select>
+      <span class="spacer"></span>
+      <a class="btn sm" id="inv-export" href="#">⇩ CSV</a>
+    </div>
+    <div id="inv-objects"></div>
+  </div>
+  <div class="tab-panel" id="ipanel-analytics"></div>
+  <div class="tab-panel" id="ipanel-classes"></div>
+  <div class="tab-panel" id="ipanel-cost"></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/inventory.js') }}"></script>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block page_vars %}job: {{ job | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Job Center</h1>
+  <div class="page-sub">All background jobs: inventory, migration, transfer, checksum, security, recovery, benchmark</div></div>
+</div>
+<div class="toolbar">
+  <select class="input" id="j-status"><option value="">All statuses</option>
+    <option>queued</option><option>running</option><option>completed</option>
+    <option>failed</option><option>cancelled</option><option>paused</option></select>
+  <select class="input" id="j-kind"><option value="">All kinds</option>
+    <option>discovery</option><option>inventory</option><option>security_scan</option>
+    <option>transfer</option><option>migration</option><option>recovery</option>
+    <option>checksum</option><option>benchmark</option><option>mpu_cleanup</option></select>
+  <span class="spacer"></span>
+  <span id="j-counts" class="small muted"></span>
+</div>
+<div id="j-list"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/jobs.js') }}"></script>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }}, key: {{ key | tojson }}, version: {{ version | tojson }},{% endblock %}
+{% block content %}
+<div class="breadcrumbs" style="margin-bottom:8px" id="od-crumbs"></div>
+<div class="page-head">
+  <div>
+    <h1 class="page-title mono" style="font-size:16px" id="od-title">{{ key }}</h1>
+    <div class="page-sub" id="od-sub"></div>
+  </div>
+  <div class="page-actions" id="od-actions">
+    <button class="btn" id="a-download">⇩ Download</button>
+    <button class="btn" id="a-copy">Copy</button>
+    <button class="btn" id="a-move">Move</button>
+    <button class="btn" id="a-restore">Restore</button>
+    <button class="btn" id="a-verify">Verify integrity</button>
+    <a class="btn" id="a-versions" href="#">Versions</a>
+    <button class="btn danger" id="a-delete">Delete</button>
+  </div>
+</div>
+<div id="od-body">{{ "" }}</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/object_detail.js') }}"></script>{% endblock %}

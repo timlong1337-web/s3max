@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Buckets</h1>
+    <div class="page-sub" id="bk-sub">Bucket explorer</div>
+  </div>
+  <div class="page-actions">
+    <div class="ctx-select" id="col-toggle"><span class="ctx-label">Columns</span><span class="caret">▾</span></div>
+    <a class="btn" id="btn-export" href="/api/buckets?format=csv">⇩ Export CSV</a>
+    <button class="btn primary" id="btn-refresh">⟳ Refresh discovery</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input class="input" id="f-q" type="search" placeholder="Search name or tag…">
+  <select class="input" id="f-region"><option value="">All regions</option></select>
+  <select class="input" id="f-risk">
+    <option value="">All risk levels</option>
+    <option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option>
+  </select>
+  <span class="spacer"></span>
+  <span class="muted small" id="sel-info"></span>
+  <button class="btn sm hidden" id="btn-bulk-inventory">Inventory selected</button>
+</div>
+
+<div class="table-wrap">
+  <table class="tbl" id="bucket-table">
+    <thead><tr>
+      <th class="select-col"><input type="checkbox" id="sel-all"></th>
+      <th class="sortable" data-sort="name">Bucket</th>
+      <th class="sortable" data-sort="region" data-col="region">Region</th>
+      <th data-col="type">Type</th>
+      <th class="sortable" data-sort="created_at" data-col="created">Created</th>
+      <th class="sortable" data-sort="object_count" data-col="objects">Objects</th>
+      <th class="sortable" data-sort="total_bytes" data-col="storage">Storage</th>
+      <th data-col="versioning">Versioning</th>
+      <th data-col="encryption">Encryption</th>
+      <th data-col="public">Public Access</th>
+      <th data-col="lock">Object Lock</th>
+      <th data-col="repl">Repl</th>
+      <th data-col="lc">Lifecycle</th>
+      <th class="sortable" data-sort="risk_score" data-col="risk">Risk</th>
+    </tr></thead>
+    <tbody id="bucket-rows"><tr><td colspan="14">{{ "" }}</td></tr></tbody>
+  </table>
+  <div class="table-footer">
+    <span id="bk-count"></span>
+    <div class="pager">
+      <button class="btn sm" id="pg-prev">‹ Prev</button>
+      <span id="pg-info"></span>
+      <button class="btn sm" id="pg-next">Next ›</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/buckets.js') }}"></script>{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block page_vars %}bucket: {{ bucket | tojson }}, tab: {{ tab | tojson }},{% endblock %}
+{% block content %}
+<div class="breadcrumbs" style="margin-bottom:8px">
+  <a href="/buckets">Buckets</a><span class="sep">/</span><span class="current">{{ bucket }}</span>
+</div>
+<div class="page-head">
+  <div>
+    <h1 class="page-title">🪣 {{ bucket }}</h1>
+    <div class="page-sub" id="bd-sub"></div>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="/bucket/{{ bucket }}/objects">Browse objects</a>
+    <a class="btn" href="/versions?bucket={{ bucket }}">Versions</a>
+    <button class="btn" id="btn-inventory">Run inventory</button>
+  </div>
+</div>
+
+<div class="tabs" id="bd-tabs">
+  <button class="tab" data-tab="overview">Overview</button>
+  <button class="tab" data-tab="security">Security</button>
+  <button class="tab" data-tab="policy">Policy</button>
+  <button class="tab" data-tab="encryption">Encryption</button>
+  <button class="tab" data-tab="lifecycle">Lifecycle</button>
+  <button class="tab" data-tab="replication">Replication</button>
+  <button class="tab" data-tab="objectlock">Object Lock</button>
+  <button class="tab" data-tab="notifications">Notifications</button>
+  <button class="tab" data-tab="accesspoints">Access Points</button>
+  <button class="tab" data-tab="inventory">Inventory</button>
+  <button class="tab" data-tab="cost">Cost</button>
+  <button class="tab" data-tab="tags">Tags</button>
+  <button class="tab" data-tab="config">Configuration</button>
+</div>
+
+<div class="tab-panel" id="panel-overview"></div>
+<div class="tab-panel" id="panel-security"></div>
+<div class="tab-panel" id="panel-policy"></div>
+<div class="tab-panel" id="panel-encryption"></div>
+<div class="tab-panel" id="panel-lifecycle"></div>
+<div class="tab-panel" id="panel-replication"></div>
+<div class="tab-panel" id="panel-objectlock"></div>
+<div class="tab-panel" id="panel-notifications"></div>
+<div class="tab-panel" id="panel-accesspoints"></div>
+<div class="tab-panel" id="panel-inventory"></div>
+<div class="tab-panel" id="panel-cost"></div>
+<div class="tab-panel" id="panel-tags"></div>
+<div class="tab-panel" id="panel-config"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/bucket_detail.js') }}"></script>{% endblock %}

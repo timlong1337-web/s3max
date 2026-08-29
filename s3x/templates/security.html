@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block page_vars %}scan: {{ scan | tojson }}, q: {{ q | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Security Center</h1>
+    <div class="page-sub" id="sec-sub">S3 security posture auditing</div>
+  </div>
+  <div class="page-actions">
+    <a class="btn" id="btn-export-findings" href="/api/security/findings?format=csv">⇩ Export findings</a>
+    <button class="btn" id="btn-report">Generate report</button>
+    <button class="btn primary" id="btn-scan">🛡 Run security scan</button>
+  </div>
+</div>
+
+<div class="grid cols-6" id="sec-stats">
+  <div class="card" style="grid-column:span 2;display:flex;gap:16px;align-items:center">
+    <div id="sec-gauge" style="width:110px;height:110px"></div>
+    <div><div class="stat-label">Security Score</div>
+      <div class="small muted" id="scan-meta"></div></div>
+  </div>
+  <div class="card stat"><div class="stat-label">Critical</div><div class="stat-value" id="c-CRITICAL" style="color:var(--red)">—</div></div>
+  <div class="card stat"><div class="stat-label">High</div><div class="stat-value" id="c-HIGH" style="color:var(--orange)">—</div></div>
+  <div class="card stat"><div class="stat-label">Medium</div><div class="stat-value" id="c-MEDIUM" style="color:var(--yellow)">—</div></div>
+  <div class="card stat"><div class="stat-label">Low / Info</div><div class="stat-value" id="c-LOW" style="color:var(--blue)">—</div></div>
+</div>
+
+<div class="toolbar" style="margin-top:16px">
+  <input class="input" id="f-q" type="search" placeholder="Filter findings…">
+  <select class="input" id="f-sev"><option value="">All severities</option>
+    <option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>INFO</option></select>
+  <span class="spacer"></span><span class="muted small" id="f-count"></span>
+</div>
+<div id="findings"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/security.js') }}"></script>{% endblock %}

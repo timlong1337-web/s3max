@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block page_vars %}report: {{ report | tojson }},{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Reports</h1>
+  <div class="page-sub">Security, inventory and cost reports · CSV / JSON / HTML / Markdown</div></div>
+  <div class="page-actions">
+    <button class="btn primary" id="btn-generate">＋ Generate report</button>
+  </div>
+</div>
+<div class="card"><h3 class="card-title">Generated reports</h3><div id="rpt-list"></div></div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Audit log</h3><div id="audit-list"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/reports.js') }}"></script>{% endblock %}

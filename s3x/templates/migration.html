@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Migration Center</h1>
+  <div class="page-sub">SOURCE → FILTER → TRANSFORM → DESTINATION → VERIFY → REPORT</div></div>
+</div>
+<div class="flow" style="margin-bottom:18px">
+  <div class="flow-node">SOURCE</div><span class="flow-arrow">→</span>
+  <div class="flow-node">FILTER</div><span class="flow-arrow">→</span>
+  <div class="flow-node">TRANSFORM</div><span class="flow-arrow">→</span>
+  <div class="flow-node">DESTINATION</div><span class="flow-arrow">→</span>
+  <div class="flow-node">VERIFY</div><span class="flow-arrow">→</span>
+  <div class="flow-node">REPORT</div>
+</div>
+<div class="grid cols-2">
+  <div class="card">
+    <h3 class="card-title">Plan migration</h3>
+    <div class="form-row">
+      <div class="field"><label>Source bucket</label><select class="input" id="mg-src"></select></div>
+      <div class="field"><label>Source prefix</label><input class="input" id="mg-src-prefix"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Destination bucket</label><select class="input" id="mg-dst"></select></div>
+      <div class="field"><label>Destination prefix (key rewrite)</label><input class="input" id="mg-dst-prefix"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Regex filter</label><input class="input" id="mg-regex" placeholder="\.parquet$"></div>
+      <div class="field"><label>Wildcard filter</label><input class="input" id="mg-wild" placeholder="data/*.csv"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Min size (bytes)</label><input class="input" id="mg-min" type="number"></div>
+      <div class="field"><label>Max size (bytes)</label><input class="input" id="mg-max" type="number"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Modified after</label><input class="input" id="mg-after" type="date"></div>
+      <div class="field"><label>Modified before</label><input class="input" id="mg-before" type="date"></div>
+    </div>
+    <label class="checkbox-row" style="margin-bottom:8px"><input type="checkbox" id="mg-incr"> Incremental (skip up-to-date destination objects)</label>
+    <label class="checkbox-row" style="margin-bottom:12px"><input type="checkbox" id="mg-verify" checked> Verify after copy</label>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="mg-preview">Preview (dry run)</button>
+      <button class="btn primary" id="mg-launch" disabled>Launch migration</button>
+    </div>
+  </div>
+  <div class="card"><h3 class="card-title">Preview</h3><div id="mg-preview-out" class="muted small">Run a preview to see matched objects, mapped keys and totals.</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3 class="card-title">Migration jobs</h3><div id="mg-jobs"></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pages/migration.js') }}"></script>{% endblock %}
